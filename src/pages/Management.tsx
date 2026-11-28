@@ -9,7 +9,7 @@ type ManagementMember = {
 
 const managementTeam: ManagementMember[] = [
   {
-    name: "Dr. Dr.Ln.S.Peter",
+    name: "Dr.Ln.S.Peter",
     role: "Chancellor",
     image: "/managementand faculty/image2.png",
     bio: `Dr. Ln. S. Peter is one of the early pioneers in the field of education in Tamil Nadu. His educational journey began with the establishment of an Engineering College in the year 1995 under the Soosaiya Peter Educational Trust.
@@ -22,7 +22,7 @@ Through his inspiring vision and dedication, Madha Group has become one of the l
   },
  
   {
-    name: "Dr. Ms. Mercy Florence Peter",
+    name: " Ms. Mercy Florence Peter",
     role: "Vice Chancellor",
     image: "/managementand faculty/image3.png",
     bio: `Ms. Mercy Florence Peter is an engineer by profession, having completed her Undergraduate Degree in Electronics and Communication Engineering.
@@ -34,7 +34,7 @@ With her international academic exposure and modern leadership approach, she act
 She is committed to promoting innovation, quality education, digital transformation and holistic student development while strengthening the institution's vision for future generations.`,
   },
    {
-    name: "Dr. Mr. Ajay Ravindra Kumar",
+    name: " Mr. Ajay Ravindra Kumar",
     role: "Managing Director",
     image: "/managementand faculty/image 1.png",
     bio: `Mr. Ajay Ravindra Kumar was one of the early employees of Tesla Inc., California, USA, where he worked during the company's start-up years and gained valuable experience in engineering, innovation and technology.
@@ -382,7 +382,7 @@ export default function Management() {
           gap: 28px;
           align-items: start;
           width: 100%;
-          max-width: 1120px;
+          max-width:  1100px; 
           max-height: 88vh;
           overflow-y: auto;
           padding: 38px;
@@ -463,14 +463,17 @@ export default function Management() {
           margin: 20px 0;
           background: linear-gradient(90deg, var(--mg-gold), #c5a34d15);
         }
-
-        .mg-bio {
-          margin: 0 0 12px;
-          color: #e4ece6;
-          font-size: 13px;
-          line-height: 1.9;
-          overflow-wrap: anywhere;
-        }
+.mg-bio {
+  margin: 0 0 12px;
+  color: #e4ece6;
+  font-size: 13px;
+  line-height: 1.9;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;   /* was "anywhere", which stops hyphens from working properly */
+}
 
         /* Animations */
         @keyframes mgRing {
@@ -619,12 +622,16 @@ export default function Management() {
           }
 
           .management-page .mg-bio {
-            margin: 0 0 12px;
-            color: #e7eee9;
-            font-size: 12px;
-            line-height: 1.75;
-            text-align: left;
-          }
+  margin: 0 0 12px;
+  color: #e7eee9;
+  font-size: 12px;
+  line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
         }
 
         @media (max-width: 360px) {

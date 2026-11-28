@@ -8,36 +8,6 @@ const principal = {
   image: "/managementand faculty/Dr D. Mythili.png",
 };
 
-const academicDetails = [
-  {
-    icon: "🎓",
-    title: "Qualifications",
-    items: [
-      "BPT",
-      "MPT (Physiotherapy)",
-      "Ph.D. (Physiotherapy)",
-    ],
-  },
-  {
-    icon: "▣",
-    title: "Professional Experience",
-    items: [
-      "Academic Leadership",
-      "Clinical Expertise",
-      "Research and Innovation",
-    ],
-  },
-  {
-    icon: "▤",
-    title: "Areas of Interest",
-    items: [
-      "Musculoskeletal Physiotherapy",
-      "Rehabilitation Sciences",
-      "Student Development",
-      "Clinical Research",
-    ],
-  },
-];
 
 const focusDetails = [
   {
@@ -280,12 +250,14 @@ export default function Principal() {
           background: var(--gold);
         }
 
-        .principal-message p {
-          margin: 0 0 17px;
-          color: #26312c;
-          font-size: 16px;
-          line-height: 1.8;
-        }
+     .principal-message p {
+  margin: 0 0 17px;
+  color: #26312c;
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: left;      /* added */
+  hyphens: none;         /* added: no broken words at line ends */
+}
 
         /* INFORMATION CARDS */
         .principal-card-grid {
@@ -598,36 +570,6 @@ export default function Principal() {
           </p>
         </section>
 
-        <section className="principal-section">
-          <h2 className="principal-section-heading">
-            Academic Profile &amp; Expertise
-          </h2>
-
-          <div className="principal-heading-underline" />
-
-          <div className="principal-card-grid">
-            {academicDetails.map((card) => (
-              <article className="principal-info-card" key={card.title}>
-                <div className="principal-card-heading">
-                  <div className="principal-card-icon" aria-hidden="true">
-                    {card.icon}
-                  </div>
-
-                  <div>
-                    <h3>{card.title}</h3>
-                    <div className="principal-card-rule" />
-                  </div>
-                </div>
-
-                <ul>
-                  {card.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
 
         <section className="principal-section">
           <h2 className="principal-section-heading">Our Focus</h2>
