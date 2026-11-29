@@ -418,22 +418,30 @@ export default function Management() {
           transform: rotate(90deg);
         }
 
-        .mg-profile-photo {
-          height: 320px;
-          overflow: hidden;
-          border: 2px solid var(--mg-gold);
-          border-radius: 13px;
-          background: var(--mg-deep);
-        }
+.mg-profile-photo {
+  width: 100%;
+  max-width: 560px;      /* increased from 420px */
+  height: 440px;
+  overflow: hidden;
+  border: 2px solid var(--mg-gold);
+  border-radius: 13px;
+  background: var(--mg-deep);
+}
 
-        .mg-profile-photo img {
-          display: block;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center top;
-        }
-
+.mg-profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.mg-profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
         .mg-profile-label {
           color: var(--mg-gold);
           font-size: 10px;

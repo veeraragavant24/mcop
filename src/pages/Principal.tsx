@@ -569,7 +569,7 @@ export default function Principal() {
            ethical values and research.
           </p>
         </section>
-
+       
 
         <section className="principal-section">
           <h2 className="principal-section-heading">Our Focus</h2>
