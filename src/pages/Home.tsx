@@ -416,8 +416,8 @@ export default function Home({ onEnquiryClick }: HomeProps) {
         <div className="container-mcp grid md:grid-cols-3 gap-6">
           {[
             { icon: MapPin, title: 'Visit Us', text: 'Madha Educational Group Campus, Chennai, Tamil Nadu, India' },
-            { icon: Phone, title: 'Call Us', text: '+91 (Contact office for details)' },
-            { icon: Mail, title: 'Email Us', text: 'info@madhaphysiotherapy.edu.in' },
+            { icon: Phone, title: 'Call Us', text: '+91 9677073534' },
+            { icon: Mail, title: 'Email Us', text: 'madhaphysio1998@gmail.com' },
           ].map((item) => (
             <div key={item.title} className="premium-hover-card flex items-start gap-4 p-5 rounded-xl bg-forest-900/50">
               <div className="w-12 h-12 rounded-lg bg-gold-500 flex items-center justify-center shrink-0">

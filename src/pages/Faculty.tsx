@@ -15,47 +15,65 @@ type FacultyMember = {
 };
 
 const facultyMembers: FacultyMember[] = [
-  {
-    id: 1,
-    name: "V Rathnamala",
-    designation: "Professor & Head",
-    department: "Orthopaedic",
-    image: "/managementand faculty/V Rathnamala.png",
-    qualifications: ["BPT", "MPT (Orthopaedics)", "Ph.D. (Physiotherapy)"],
+
+
+   {
+    id: 5,
+    name: "Sai Kripa Raman",
+    designation: "Assistant Professor",
+    department: "Department of Musculoskeletal Sciences",
+    image: "/managementand faculty/Sai Kripa Raman.png",
+    qualifications: ["BPT", "MPT"],
     experience: "Academic teaching and clinical practice",
     specialization: [
-      "Orthopaedic Rehabilitation",
-      "Sports Physiotherapy",
-      "Musculoskeletal Rehabilitation",
+      "Orthopaedic Physiotherapy",
+      "Rehabilitation",
+      "Clinical Practice",
     ],
     biography:
-      "Dedicated to physiotherapy education, clinical practice, and the professional development of students. Focuses on evidence-based rehabilitation and practical clinical learning.",
-    research:
-      "Musculoskeletal rehabilitation, clinical education, and evidence-based physiotherapy.",
+      "Contributes to academic teaching, clinical skill development, and student learning in physiotherapy.",
+    research: "Orthopaedic rehabilitation and physiotherapy education.",
   },
-  {
-    id: 2,
-    name: "P.Sowmya",
-    designation: "Associate Professor",
+   {
+    id: 7,
+    name: "A.Prakash",
+    designation: "Department of Sport Sciences",
     department: "Neurological",
-    image: "/managementand faculty/P. Sowmya.png",
-    qualifications: ["BPT", "MPT (Neurology)"],
-    experience: "Academic teaching and neurological rehabilitation",
+    image: " /managementand faculty/A.Prakash.png",
+    qualifications: ["BPT", "MPT"],
+    experience: "Teaching and practical training",
     specialization: [
-      "Neurological Rehabilitation",
-      "Movement Disorders",
-      "Patient Rehabilitation",
+      "Neurological Physiotherapy",
+      "Functional Training",
+      "Patient Care",
     ],
     biography:
-      "Committed to developing students' clinical reasoning and patient-care skills through academic learning and practical exposure.",
-    research:
-      "Neurological rehabilitation, functional recovery, and physiotherapy education.",
+      "Focuses on supporting students through structured academic instruction and practical physiotherapy training.",
+    research: "Neurological physiotherapy and functional rehabilitation.",
   },
-  {
+    {
+    id: 4,
+    name: "S.Yamuna Devi",
+    designation: "Assistant Professor",
+    department: "Department of Neuro sciences",
+    image: "/managementand faculty/S. Yamuna Devi.png",
+    qualifications: ["BPT", "MPT (Musculoskeletal Physiotherapy)"],
+    experience: "Teaching and musculoskeletal clinical practice",
+    specialization: [
+      "Musculoskeletal Physiotherapy",
+      "Manual Therapy",
+      "Functional Rehabilitation",
+    ],
+    biography:
+      "Passionate about student mentoring, hands-on clinical training, and helping students apply physiotherapy principles to patient care.",
+    research:
+      "Musculoskeletal rehabilitation, manual therapy, and functional recovery.",
+  },
+   {
     id: 3,
     name: "S.D.Shanmugapriya",
     designation: "Assistant Professor",
-    department: "Cardiopulmonary",
+    department: "Department of Sport Sciences",
     image: "/managementand faculty/S. D. Shanmugapriya.png",
     qualifications: ["BPT", "MPT (Cardiopulmonary)"],
     experience: "Teaching and cardiopulmonary physiotherapy",
@@ -70,46 +88,29 @@ const facultyMembers: FacultyMember[] = [
       "Cardiopulmonary rehabilitation, therapeutic exercise, and clinical assessment.",
   },
   {
-    id: 4,
-    name: "S.Yamuna Devi",
-    designation: "Assistant Professor",
-    department: "Musculoskeletal",
-    image: "/managementand faculty/S. Yamuna Devi.png",
-    qualifications: ["BPT", "MPT (Musculoskeletal Physiotherapy)"],
-    experience: "Teaching and musculoskeletal clinical practice",
+    id: 2,
+    name: "P.Sowmya",
+    designation: "Associate Professor",
+    department: "Department of Cardio Pulmonary sciences",
+    image: "/managementand faculty/P. Sowmya.png",
+    qualifications: ["BPT", "MPT (Neurology)"],
+    experience: "Academic teaching and neurological rehabilitation",
     specialization: [
-      "Musculoskeletal Physiotherapy",
-      "Manual Therapy",
-      "Functional Rehabilitation",
+      "Neurological Rehabilitation",
+      "Movement Disorders",
+      "Patient Rehabilitation",
     ],
     biography:
-      "Passionate about student mentoring, hands-on clinical training, and helping students apply physiotherapy principles to patient care.",
+      "Committed to developing students' clinical reasoning and patient-care skills through academic learning and practical exposure.",
     research:
-      "Musculoskeletal rehabilitation, manual therapy, and functional recovery.",
+      "Neurological rehabilitation, functional recovery, and physiotherapy education.",
   },
-  {
-    id: 5,
-    name: "Sai Kripa Raman",
-    designation: "Assistant Professor",
-    department: "Orthopaedic",
-    image: "/managementand faculty/Sai Kripa Raman.png",
-    qualifications: ["BPT", "MPT"],
-    experience: "Academic teaching and clinical practice",
-    specialization: [
-      "Orthopaedic Physiotherapy",
-      "Rehabilitation",
-      "Clinical Practice",
-    ],
-    biography:
-      "Contributes to academic teaching, clinical skill development, and student learning in physiotherapy.",
-    research: "Orthopaedic rehabilitation and physiotherapy education.",
-  },
-  {
-    id: 6,
-    name: "T.Saloni",
-    designation: "Lecturer",
-    department: "Neurological",
-    image: "/managementand faculty/T. Saloni.png",
+   {
+    id: 7,
+    name: "P.Kishore Kumar",
+    designation: "Assistant professor",
+    department: "Department of Sport Sciences",
+    image: "/managementand faculty/P. Kishore Kumar.png",
     qualifications: ["BPT", "MPT"],
     experience: "Teaching and practical training",
     specialization: [
@@ -121,12 +122,14 @@ const facultyMembers: FacultyMember[] = [
       "Focuses on supporting students through structured academic instruction and practical physiotherapy training.",
     research: "Neurological physiotherapy and functional rehabilitation.",
   },
+
+  
   {
-    id: 7,
-    name: "P.Kishore Kumar",
-    designation: "Lecturer",
-    department: "Neurological",
-    image: "/managementand faculty/P. Kishore Kumar.png",
+    id: 6,
+    name: "T.Saloni",
+    designation: "Assistant professor",
+    department: "Department of Cardio Pulmonary sciences",
+    image: "/managementand faculty/T. Saloni.png",
     qualifications: ["BPT", "MPT"],
     experience: "Teaching and practical training",
     specialization: [
@@ -140,10 +143,26 @@ const facultyMembers: FacultyMember[] = [
   },
     {
     id: 7,
-    name: "A.Prakash",
-    designation: "Lecturer",
+    name: "Dr. Ranjitha A",
+    designation: "Assistant professor",
+    department: "Department of Neuro sciences ",
+    image: "",
+    qualifications: ["BPT", "MPT"],
+    experience: "Teaching and practical training",
+    specialization: [
+      "Neurological Physiotherapy",
+      "Functional Training",
+      "Patient Care",
+    ],
+    biography:
+      "Focuses on supporting students through structured academic instruction and practical physiotherapy training.",
+    research: "Neurological physiotherapy and functional rehabilitation.",
+  },  {
+    id: 7,
+    name: "Dr. Athulya",
+    designation: "Clinical Instructor",
     department: "Neurological",
-    image: " /managementand faculty/A.Prakash.png",
+    image: "",
     qualifications: ["BPT", "MPT"],
     experience: "Teaching and practical training",
     specialization: [
@@ -155,6 +174,8 @@ const facultyMembers: FacultyMember[] = [
       "Focuses on supporting students through structured academic instruction and practical physiotherapy training.",
     research: "Neurological physiotherapy and functional rehabilitation.",
   },
+
+ 
 ];
 
 const departments = [

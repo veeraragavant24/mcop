@@ -313,8 +313,9 @@ export default function About() {
                 <h3 className="text-2xl font-bold mb-3">Our Vision</h3>
 
                 <p className="text-sm">
-                  To become a centre of excellence in physiotherapy education,
-                  research and healthcare services, producing highly skilled professionals.
+                  To nurture students in developing their dedication, commitment, compassion, and goodwill towards patient care in both the hospital and the community.
+To establish a center for excellence in physiotherapy that would offer outstanding, evidence-based educational programs to enhance advancement in patient care.
+
                 </p>
 
                 <Link
@@ -332,14 +333,10 @@ export default function About() {
                 <Target className="vm-icon w-10 h-10" />
 
                 <h3 className="text-2xl font-bold mb-3">Our Mission</h3>
-
-                <ul className="text-sm list-disc pl-5 space-y-2 leading-relaxed">
-                  <li>Offer high-quality physiotherapy education through creative, innovative teaching.</li>
-                  <li>Encourage and support research in physiotherapy.</li>
-                  <li>Shape ethical, compassionate and capable healthcare professionals.</li>
-                  <li>Strengthen communities through health education.</li>
-                  <li>Nurture a lifelong commitment to learning.</li>
-                </ul>
+<div className="text-sm space-y-2 leading-relaxed">
+  <p>Madha College of Physiotherapy is dedicated to educating and producing physiotherapist prepared to lead within the profession while advancing research. We place immense importance on preparing highly trained professionals who are caring, innovative and capable of tackling evolving health care needs of all people while adhering to ethical and cultural values</p>
+ 
+</div>
 
                 <Link
                   to="/vision-mission"

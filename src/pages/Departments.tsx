@@ -40,9 +40,9 @@ type Department = {
 const departments: Department[] = [
   {
     id: 1,
-    shortName: 'Orthopedics',
-    title: 'Orthopedics  Physiotherapy',
-    cardTitle: 'Orthopedics Physiotherapy ',
+    shortName: 'Musculoskeletal',
+    title: 'Musculoskeletal Science ',
+    cardTitle: 'Musculoskeletal Science ',
     shortDescription: 'Assessment, treatment and rehabilitation of bone, joint and muscle conditions.',
 
     icon: Activity,
@@ -79,8 +79,8 @@ const departments: Department[] = [
   {
     id: 2,
     shortName: 'Neurology',
-    title: 'Neurological Physiotherapy',
-    cardTitle: 'Neurological Physiotherapy',
+    title: 'Neuro Science',
+    cardTitle: 'Neuro Science',
     shortDescription: 'Building breathing capacity, endurance and heart-lung recovery.',
 
     icon: Brain,
@@ -117,8 +117,8 @@ const departments: Department[] = [
   {
     id: 3,
     shortName: 'Cardiorespiratory',
-    title: 'Cardiorespiratory Physiotherapy',
-    cardTitle: 'Cardiorespiratory ',
+    title: 'Cardio-pulmonary Science',
+    cardTitle: 'Cardio-pulmonary Science',
     shortDescription: 'Building breathing capacity, endurance and heart-lung recovery.',
     icon: HeartPulse,
     image: '/department/cardio (2).png',
@@ -154,8 +154,8 @@ const departments: Department[] = [
   {
     id: 4,
     shortName: 'Sports',
-    title: 'Sports Physiotherapy',
-    cardTitle: 'Sports Physiotherapy',
+    title: 'Sports Science',
+    cardTitle: 'Sports Science',
     shortDescription: 'Injury prevention, performance training and return-to-sport rehabilitation.',
     icon: Dumbbell,
     image: '/department/sports.png',

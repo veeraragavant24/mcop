@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+
 import { GraduationCap, Award, BookOpen, ArrowRight, CheckCircle2, Clock, User, ChevronDown, Briefcase } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import SectionTitle from '@/components/SectionTitle';
@@ -889,18 +889,20 @@ export default function Courses({ onEnquiryClick }: CoursesProps) {
                         </div>
                       </div>
 
-                      <div className="crs-highlights">
-                        <p className="crs-highlights-title">Program Highlights</p>
+                      {course.highlights && course.highlights.length > 0 && (
+  <div className="crs-highlights">
+    <p className="crs-highlights-title">Program Highlights</p>
 
-                        <div className="crs-highlights-grid">
-                          {course.highlights.map((highlight) => (
-                            <div key={highlight} className="crs-highlight-item">
-                              <CheckCircle2 className="crs-highlight-icon" />
-                              {highlight}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
+    <div className="crs-highlights-grid">
+      {course.highlights.map((highlight) => (
+        <div key={highlight} className="crs-highlight-item">
+          <CheckCircle2 className="crs-highlight-icon" />
+          {highlight}
+        </div>
+      ))}
+    </div>
+  </div>
+)}
 
                       <button onClick={onEnquiryClick} className="btn-primary">
                         Apply for Admission <ArrowRight className="w-4 h-4" />
