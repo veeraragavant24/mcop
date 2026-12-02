@@ -1,4 +1,4 @@
-export type GalleryPhoto = {
+﻿export type GalleryPhoto = {
   id: number;
   title: string;
   image: string;
@@ -289,7 +289,6 @@ export const galleryItems: GalleryPhoto[] = [
   {"id": 280, "title": "republic - republicday (34)", "image": "/gallery/republic/republicday%20(34).jpg", "category": "Events & Celebrations", "year": null},
   {"id": 281, "title": "republic - republicday (35)", "image": "/gallery/republic/republicday%20(35).jpg", "category": "Events & Celebrations", "year": null},
   {"id": 282, "title": "republic - republicday (36)", "image": "/gallery/republic/republicday%20(36).jpg", "category": "Events & Celebrations", "year": null},
-  {"id": 283, "title": "republic - republicday (37)", "image": "/gallery/republic/republicday%20(37).jpg", "category": "Events & Celebrations", "year": null},
   {"id": 284, "title": "republic - republicday (39)", "image": "/gallery/republic/republicday%20(39).jpg", "category": "Events & Celebrations", "year": null},
   {"id": 285, "title": "republic - republicday (4)", "image": "/gallery/republic/republicday%20(4).jpg", "category": "Events & Celebrations", "year": null},
   {"id": 286, "title": "republic - republicday (40)", "image": "/gallery/republic/republicday%20(40).jpg", "category": "Events & Celebrations", "year": null},

@@ -1,34 +1,14 @@
-
 import React from "react";
+
+
 
 const principal = {
   name: "Dr. D. Mythili",
+  qualifications: "MPT (Neuro.), MSc (Counsel. Psychol.), Ph.D., MIAP",
   role: "Principal",
   college: "Madha College of Physiotherapy",
   image: "/managementand faculty/Dr D. Mythili.png",
 };
-
-
-const focusDetails = [
-  {
-    icon: "◎",
-    title: "Vision",
-    description:
-      "To be a centre of excellence in physiotherapy education, research and community service.",
-  },
-  {
-    icon: "◉",
-    title: "Mission",
-    description:
-      "To develop competent and compassionate physiotherapists through quality education, clinical exposure and ethical practice.",
-  },
-  {
-    icon: "♟",
-    title: "Commitment",
-    description:
-      "Empowering students to create a healthier and more inclusive society through physiotherapy.",
-  },
-];
 
 export default function Principal() {
   return (
@@ -37,16 +17,22 @@ export default function Principal() {
         .principal-page {
           --forest: #003b2b;
           --forest-dark: #00251b;
-          --forest-light: #07513a;
           --gold: #d9a83e;
-          --gold-light: #ffda80;
-          --cream: #fbf8f0;
+          --gold-dark: #a97b1c;
+          --ivory: #fbf8f0;
           --text: #17231e;
+
+          /* Animation settings: change these to tune the feel */
+          --photo-lift: -40px;       /* vertical offset of the photo card */
+          --photo-slide: -140px;     /* how far left the card starts */
+          --photo-duration: 1.1s;    /* slide-in speed */
+          --fade-duration: 1.2s;     /* fade-up speed */
+          --fade-distance: 28px;     /* how far text rises while fading */
 
           width: 100%;
           overflow: hidden;
           color: var(--text);
-          background: var(--cream);
+          background: var(--ivory);
           font-family: Arial, Helvetica, sans-serif;
         }
 
@@ -56,440 +42,253 @@ export default function Principal() {
           box-sizing: border-box;
         }
 
-        /* TOP PROFILE SECTION */
+        /* ---------- KEYFRAMES ---------- */
+        @keyframes photoSlideIn {
+          from {
+            opacity: 0;
+            transform: translate(var(--photo-slide), var(--photo-lift));
+          }
+          to {
+            opacity: 1;
+            transform: translate(0, var(--photo-lift));
+          }
+        }
+
+        @keyframes fadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(var(--fade-distance));
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        /* ---------- LAYOUT ---------- */
         .principal-hero {
-          position: relative;
-          isolation: isolate;
           display: grid;
-          grid-template-columns: 300px 1fr;
+          grid-template-columns: 380px minmax(0, 1fr);
           align-items: center;
-          gap: 45px;
-          min-height: 440px;
-          padding: 45px 7%;
-          color: #fff;
-          background:
-            radial-gradient(
-              ellipse at 80% 30%,
-              rgba(14, 92, 61, 0.35),
-              transparent 50%
-            ),
-            linear-gradient(
-              110deg,
-              var(--forest-dark),
-              var(--forest) 65%,
-              #003324
-            );
+          gap: 40px;
+          max-width: 100%;
+          margin: 0 auto;
+          padding: 40px 4% 60px 200px;
         }
+            .principal-photo-frame {
+  position: static;
+  width: 100%;
+  max-width: 380px;
+  justify-self: center;
+  margin-left: 250px;      /* moves the photo 200px right; use a negative value to go left */
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(92, 66, 16, 0.18);
+  transform: translate(0, var(--photo-lift));
+  animation: photoSlideIn var(--photo-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+  .principal-photo-frame {
+  margin-top: 30px;
+  /* keep everything else */
+}
 
-        .principal-hero::before {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          inset: 0;
-          pointer-events: none;
-          background:
-            linear-gradient(
-              90deg,
-              rgba(0, 25, 17, 0.12),
-              transparent 70%
-            );
-        }
-
-        .principal-photo-frame {
-          width: 100%;
-          max-width: 290px;
-          justify-self: center;
-          overflow: hidden;
-          border: 2px solid var(--gold);
-          border-radius: 16px;
-          background: var(--cream);
-          box-shadow: 0 0 16px rgba(217, 168, 62, 0.17);
-          transition:
-            box-shadow 0.3s ease,
-            border-color 0.3s ease;
-        }
-
-        .principal-photo-frame:hover {
-          border-color: var(--gold-light);
-          box-shadow:
-            0 0 12px rgba(255, 218, 128, 0.55),
-            0 0 25px rgba(217, 168, 62, 0.18);
-        }
-
+        
         .principal-photo {
           display: block;
           width: 100%;
-          height: 285px;
+          height: 380px;
           object-fit: cover;
           object-position: center top;
         }
 
+        /* Gold caption strip under the photo */
         .principal-photo-caption {
-          padding: 13px 10px 15px;
+          padding: 16px 12px 20px;
           text-align: center;
           color: var(--forest-dark);
-          background: linear-gradient(
-            115deg,
-            #e6bb59,
-            #ffe5a0,
-            #d5a13b
-          );
+          background: linear-gradient(115deg, #e6bb59, #ffe5a0, #d5a13b);
         }
 
         .principal-photo-caption h2 {
-          margin: 0 0 4px;
+          margin: 0 0 6px;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 23px;
+          font-size: 24px;
           line-height: 1.3;
           font-weight: 700;
         }
 
         .principal-photo-caption p {
           margin: 0;
-          font-size: 13px;
-          line-height: 1.5;
+          font-size: 14px;
+          line-height: 1.6;
+        }
+
+        /* ---------- RIGHT COLUMN ---------- */
+        .principal-details {
+          min-width: 0;
         }
 
         .principal-intro {
           min-width: 0;
-          padding: 8px 0;
-          border-left: 2px solid var(--gold);
-          padding-left: 38px;
-        }
-
-        .principal-eyebrow {
-          margin: 0 0 18px;
-          color: var(--gold-light);
-          font-size: 12px;
-          letter-spacing: 0.3em;
-          text-transform: uppercase;
+          margin-bottom: 24px;
+          animation: fadeUp var(--fade-duration) ease-out 0.6s both;
         }
 
         .principal-title {
-          margin: 0;
-          color: #fff;
+           margin: 14px 114px 2px;
+          color: var(--forest);
           font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(36px, 4vw, 54px);
+          font-size: clamp(26px, 3vw, 35px);
           line-height: 1.12;
           font-weight: 700;
         }
 
-        .principal-title span {
-          color: var(--gold-light);
-        }
         .principal-qualifications {
-  margin: 8px 0;
-  color: #ffffff;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: 400;
-}
-        .principal-role {
-          margin: 8px 0 4px;
-          color: var(--gold-light);
+          margin: 8px 114px 0;
+          color: #3b4a43;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 23px;
-          font-weight: 600;
+          font-size: 17px;
+          line-height: 1.5;
+        }
+
+        .principal-role {
+          margin: 14px 114px 2px;
+          color: var(--gold-dark);
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 22px;
+          font-weight: 700;
         }
 
         .principal-college {
+        padding: 0 114px 0;
+          color: #26312c;
+          font-size: 15px;
+          line-height: 1.6;
+           margin: 0px 0 25px;
+        }
+
+        /* ---------- MESSAGE ---------- */
+        .principal-message-block {
+          min-width: 0;
           margin: 0;
-          color: #f0f2ed;
-          font-size: 16px;
-          line-height: 1.7;
-        }
-
-        .principal-quote {
-          position: relative;
-          max-width: 570px;
-          margin: 27px 0 0;
-          padding: 0 0 0 19px;
-          border-left: 2px solid var(--gold);
-          color: #f2ead7;
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: 17px;
-          font-style: italic;
-          line-height: 1.65;
-        }
-
-        /* MAIN CONTENT */
-        .principal-content {
-          padding: 38px 6% 45px;
-          background:
-            radial-gradient(
-              ellipse at top right,
-              rgba(225, 190, 111, 0.08),
-              transparent 55%
-            ),
-            var(--cream);
-        }
-
-        .principal-section {
-          max-width: 1350px;
-          margin: 0 auto 36px;
-        }
-
-        .principal-section:last-child {
-          margin-bottom: 0;
+          padding: 0;
+          border-top: none;
         }
 
         .principal-section-heading {
-          margin: 0;
+          margin: 0 114px 6px;
           color: var(--forest);
           font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(23px, 2.6vw, 30px);
+          font-size: clamp(21px, 4vw, 24px);
           line-height: 1.35;
           font-weight: 700;
+          animation: fadeUp var(--fade-duration) ease-out 0.9s both;
         }
 
         .principal-heading-underline {
-          width: 70px;
+          width: 100px;
           height: 3px;
-          margin: 11px 0 17px;
+          margin: 8px 114px 14px;
           background: var(--gold);
+          transform-origin: left center;
+          animation: fadeUp var(--fade-duration) ease-out 1s both;
         }
 
-     .principal-message p {
-  margin: 0 0 17px;
+        .principal-message-text {
+          column-count: 1;
+        }
+
+       .principal-message p {
+  margin: 0 0 13px;
+  padding: 0 270px 0px 114px;       /* top/bottom 0, left/right 20px */
   color: #26312c;
-  font-size: 16px;
-  line-height: 1.8;
-  text-align: left;      /* added */
-  hyphens: none;         /* added: no broken words at line ends */
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: justify;
+  hyphens: none;
+  animation: fadeUp var(--fade-duration) ease-out both;
 }
 
-        /* INFORMATION CARDS */
-        .principal-card-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 17px;
-        }
+        /* Paragraphs rise one after another */
+        .principal-message p:nth-child(1) { animation-delay: 1.1s; }
+        .principal-message p:nth-child(2) { animation-delay: 1.3s; }
+        .principal-message p:nth-child(3) { animation-delay: 1.5s; }
+        .principal-message p:nth-child(4) { animation-delay: 1.7s; }
 
-        .principal-info-card {
-          min-width: 0;
-          padding: 22px 19px;
-          border: 1px solid rgba(217, 168, 62, 0.8);
-          border-radius: 10px;
-          background: linear-gradient(
-            145deg,
-            #fffdf7,
-            #f8f1df
-          );
-          transition:
-            transform 0.25s ease,
-            box-shadow 0.25s ease,
-            border-color 0.25s ease;
-        }
-
-        .principal-info-card:hover {
-          transform: translateY(-3px);
-          border-color: var(--gold);
-          box-shadow: 0 8px 22px rgba(92, 66, 16, 0.12);
-        }
-
-        .principal-card-heading {
-          display: flex;
-          align-items: center;
-          gap: 13px;
-          margin-bottom: 17px;
-        }
-
-        .principal-card-icon {
-          display: flex;
-          flex: 0 0 54px;
-          align-items: center;
-          justify-content: center;
-          width: 54px;
-          height: 54px;
-          border: 1px solid var(--gold);
-          border-radius: 50%;
-          color: var(--forest);
-          background: linear-gradient(
-            145deg,
-            #fff0be,
-            #e7bc58
-          );
-          font-size: 25px;
-          font-weight: 700;
-        }
-
-        .principal-card-heading h3 {
-          margin: 0;
-          color: var(--forest);
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: 19px;
-          line-height: 1.4;
-        }
-
-        .principal-card-rule {
-          width: 38px;
-          height: 2px;
-          margin-top: 8px;
-          background: var(--gold);
-        }
-
-        .principal-info-card ul {
-          margin: 0;
-          padding-left: 24px;
-        }
-
-        .principal-info-card li {
-          margin: 7px 0;
-          padding-left: 1px;
-          color: #27322d;
-          font-size: 14px;
-          line-height: 1.6;
-          overflow-wrap: anywhere;
-        }
-
-        .principal-info-card li::marker {
-          color: var(--gold);
-        }
-
-        .principal-focus-card p {
-          margin: 0;
-          padding-left: 67px;
-          color: #27322d;
-          font-size: 14px;
-          line-height: 1.75;
-        }
-
-        /* RESPONSIVE */
-        @media (min-width: 1500px) {
-          .principal-hero {
-            padding-right: max(7%, calc((100% - 1250px) / 2));
-            padding-left: max(7%, calc((100% - 1250px) / 2));
-          }
-        }
-
+        /* ---------- RESPONSIVE ---------- */
         @media (max-width: 900px) {
-          .principal-hero {
-            grid-template-columns: 250px minmax(0, 1fr);
-            gap: 28px;
-            padding: 38px 5%;
+          .principal-page {
+            --photo-slide: -80px;
           }
 
-          .principal-photo-frame {
-            max-width: 245px;
+          .principal-hero {
+            grid-template-columns: 260px minmax(0, 1fr);
+            align-items: center;
+            gap: 28px;
+            padding: 32px 5% 16px;
           }
 
           .principal-photo {
-            height: 245px;
-          }
-
-          .principal-intro {
-            padding-left: 25px;
-          }
-
-          .principal-title {
-            font-size: 39px;
-          }
-
-          .principal-quote {
-            font-size: 15px;
-          }
-
-          .principal-card-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            height: 360px;
           }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
+          .principal-page {
+            --photo-lift: 0px;
+            --photo-slide: -60px;
+          }
+
           .principal-hero {
             grid-template-columns: 1fr;
-            gap: 25px;
-            padding: 32px 20px;
+            gap: 24px;
+            padding: 30px 20px 14px;
           }
 
           .principal-photo-frame {
-            width: 220px;
-            max-width: 100%;
+            max-width: 280px;
           }
 
           .principal-photo {
-            height: 220px;
-          }
-
-          .principal-photo-caption h2 {
-            font-size: 21px;
-          }
-
-          .principal-intro {
-            padding: 0 0 0 18px;
-          }
-
-          .principal-eyebrow {
-            font-size: 10px;
-            letter-spacing: 0.23em;
+            height: 340px;
           }
 
           .principal-title {
-            font-size: 34px;
+            font-size: 26px;
+          }
+
+          .principal-qualifications,
+          .principal-college {
+            font-size: 13px;
           }
 
           .principal-role {
-            font-size: 21px;
-          }
-
-          .principal-college {
-            font-size: 14px;
-          }
-
-          .principal-quote {
-            margin-top: 20px;
-            font-size: 15px;
-          }
-
-          .principal-content {
-            padding: 30px 18px 35px;
-          }
-
-          .principal-section {
-            margin-bottom: 29px;
-          }
-
-          .principal-section-heading {
-            font-size: 24px;
+            font-size: 17px;
           }
 
           .principal-message p {
             font-size: 14px;
-            line-height: 1.8;
-          }
-
-          .principal-card-grid {
-            grid-template-columns: 1fr;
-            gap: 13px;
-          }
-
-          .principal-info-card {
-            padding: 19px 17px;
-          }
-
-          .principal-card-heading h3 {
-            font-size: 18px;
-          }
-
-          .principal-focus-card p {
-            padding-left: 0;
           }
         }
 
+        /* Respect users who turn off motion */
         @media (prefers-reduced-motion: reduce) {
           .principal-photo-frame,
-          .principal-info-card {
-            transition: none;
-          }
-
-          .principal-info-card:hover {
-            transform: none;
+          .principal-intro,
+          .principal-section-heading,
+          .principal-heading-underline,
+          .principal-message p {
+            animation: none;
           }
         }
-          
+          .principal-photo-caption p.caption-bold {
+  font-weight: 700;
+  font-size: 15px;
+}
       `}</style>
 
-      {/* Principal hero */}
       <section className="principal-hero">
         <div className="principal-photo-frame">
           <img
@@ -499,105 +298,68 @@ export default function Principal() {
           />
 
           <div className="principal-photo-caption">
-            <h2>{principal.name}</h2>
-            <p>{principal.role}</p>
-            <p>{principal.college}</p>
-          </div>
+  <h2>{principal.name}</h2>
+  <p>{principal.qualifications}</p>
+  <p className="caption-bold">{principal.role}</p>
+  <p className="caption-bold">{principal.college}</p>
+</div>
         </div>
 
-        <div className="principal-intro">
-          <p className="principal-eyebrow">Our Principal</p>
+        <div className="principal-details">
+          <div className="principal-intro">
+            <p className="principal-role">{principal.role}</p>
+            
+            <h1 className="principal-title">{principal.name}</h1>
+            
+            
+          </div>
 
-          <h1 className="principal-title">
-            Dr. D. <span>Mythili</span>
-          </h1>
-<p className="principal-qualifications">
-  MPT (Neuro.), MSc (Counsel. Psychol.), Ph.D., MIAP
-</p>
-          <p className="principal-role">{principal.role}</p>
+          <div className="principal-message principal-message-block">
+            <h2 className="principal-section-heading">
+              Message from the Principal
+            </h2>
 
-          <p className="principal-college">{principal.college}</p>
+            <div className="principal-heading-underline" />
 
-          <blockquote className="principal-quote">
-            “Education is not just about knowledge, but about
-            shaping compassionate professionals who make a
-            difference in society.”
-          </blockquote>
+            <div className="principal-message-text">
+              <p>
+                I, Dr. Mythili, the Principal of MCOP, aim to provide
+                excellence to students through my visionary leadership and
+                dedication in teaching. As Principal of Madha College of
+                Physiotherapy (MCOP), I have provided an excellent environment
+                which encourages academic growth, research and development.
+              </p>
+
+              <p>
+                I have over 16 years’ experience in the academic field. I have
+                a Master’s degree in Physiotherapy (Neurology), PhD in
+                Physiotherapy and Masters in Counselling Psychology. My wide
+                range of knowledge enables me to provide high-quality
+                healthcare and education.
+              </p>
+
+              <p>
+                My passion lies in research and innovation and I have made many
+                contributions within the field of Neuro-rehabilitation. I
+                received a Research Grant from The Tamil Nadu Dr. M.G.R.
+                Medical University and was awarded Patent Rights by the
+                Intellectual Property Rights Authority of India for my
+                invention, Modified Nine-Hole Peg Test (Digital Version), a
+                tool to assess dexterity.
+              </p>
+
+              <p>
+                I have published and co-authored many research papers in
+                indexed and non-indexed national and international journals,
+                and my research focuses on Neurorehabilitation. Madha College
+                of Physiotherapy under my leadership provides high-quality
+                education with excellence in academics, clinical practice,
+                ethical values and research.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
-
-      {/* Message and academic details */}
-      <div className="principal-content">
-        <section className="principal-section principal-message">
-          <h2 className="principal-section-heading">
-            A Message from the Principal
-          </h2>
-
-          <div className="principal-heading-underline" />
-
-          <p>
-          I, Dr. Mythili, the principalof MCOP aims
-           to provide excellence to students through my visionary
-            leadership and dedication in teaching. As Principal of Madha
-             College of Physiotherapy (MCOP) I have provided an excellent 
-             environment which encourages academic growth, research and 
-             development
-          </p>
-
-
-          <p>
-           I have over 16 years’ experience in the academic field. 
-           I have a Master’s degree in Physiotherapy (Neurology), 
-           PhD in Physiotherapy and Masters in Counselling Psychology. 
-           My wide range of knowledge enables to provide high-quality 
-           healthcare and education.
-          </p>
-          <p>
-           My passion lies in research and innovation and has made many 
-           contributions within the field of Neuro-rehabilitation. 
-           I had received a Research Grant from The Tamil Nadu Dr. M.G.R.
-            Medical University and had been awarded Patent Rights by
-             the Intellectual Property Rights Authority of India for
-              my invention, Modified Nine-Hole Peg Test (Digital Version), 
-              A tool to assess the dexterity.
-          </p>
-          <p>
-            I had published and co-authored many research papers in indexed and non-indexed national and international journals and my research focuses on Neurorehabilitation.
-Madha College of Physiotherapy under my leadership provides high-quality education with excellence in academics, clinical practice, ethical values and research.
-
-          </p>
-          
-        </section>
-       
-
-        <section className="principal-section">
-          <h2 className="principal-section-heading">Our Focus</h2>
-
-          <div className="principal-heading-underline" />
-
-          <div className="principal-card-grid">
-            {focusDetails.map((card) => (
-              <article
-                className="principal-info-card principal-focus-card"
-                key={card.title}
-              >
-                <div className="principal-card-heading">
-                  <div className="principal-card-icon" aria-hidden="true">
-                    {card.icon}
-                  </div>
-
-                  <div>
-                    <h3>{card.title}</h3>
-                    <div className="principal-card-rule" />
-                  </div>
-                </div>
-
-                <p>{card.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      </div>
     </main>
   );
 }

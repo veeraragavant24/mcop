@@ -20,48 +20,46 @@ const facultyMembers: FacultyMember[] = [
    
 {
   id: 5,
-  name: "Sai Kripa Raman",
+  name: "Dr.Sai Kripa Raman",
   designation: "Associate Professor",
-  department: "Department of Musculoskeletal Sciences",
+  department: " Musculoskeletal Sciences",
   image: "/managementand faculty/Sai Kripa Raman.png",
   qualifications: [
-    "BPT",
+    
     "MPT (Orthopaedic Physiotherapy)",
     "Pursuing PhD"
   ],
   experience: "5+ years of teaching experience and 2+ years of clinical experience",
   specialization: [
-    "Musculoskeletal Physiotherapy",
-    "Orthopaedic Physiotherapy",
+  
     "Musculoskeletal Rehabilitation",
     "Evidence-Based Practice",
     "Low Back Pain",
     "Knee Osteoarthritis",
-    "Total Knee Replacement (TKR)",
+    
     "Posture"
   ],
   biography:
-    "Dr. Sai Kripa Raman is a musculoskeletal physiotherapist with over 5 years of teaching experience and 2+ years of clinical experience. She completed her Bachelor of Physiotherapy (BPT) and Master of Physiotherapy (MPT – Orthopaedic Physiotherapy) from Lovely Professional University (LPU), Punjab, and is currently pursuing her PhD at the same university. She is passionate about evidence-based practice, musculoskeletal rehabilitation, and physiotherapy education. She actively contributes to academic teaching, clinical skill development, research, and mentoring undergraduate and postgraduate students.",
-  research:
-    "She has published nearly 12 publications, including research articles, book chapters, and magazine contributions. Her research interests include low back pain, knee osteoarthritis, total knee replacement (TKR), and posture. She is also involved in creating educational content to bridge the gap between research and clinical practice. She is committed to developing competent, compassionate, and research-oriented physiotherapy professionals."
-},
+"Dr. Sai Kripa Raman is a musculoskeletal physiotherapist with over 5 years of teaching and 2+ years of clinical experience. She completed her BPT and MPT (Orthopaedic Physiotherapy) at Lovely Professional University (LPU), Punjab, where she is now pursuing her PhD. She is passionate about evidence-based practice, musculoskeletal rehabilitation, and mentoring students." ,
+
+research:"She has nearly 12 publications, including research articles, book chapters, and magazine contributions. Her research interests include low back pain, knee osteoarthritis, total knee replacement (TKR), and posture. She is committed to developing competent, compassionate, and research-oriented physiotherapy professionals."},
 
  
 {
   id: 6,
   name: "Dr. Prakash. A",
   designation: "Associate Professor",
-  department: "Department of Sport Sciences",
+  department: " Sport Sciences",
   image: "/managementand faculty/A.Prakash.png",
   qualifications: [
-    "BPT",
+    
     "MPT (Sports Physiotherapy)",
     "Certified Sports Manual Therapy (CSMT) Practitioner"
   ],
   experience:
     "Experience in undergraduate teaching, clinical practice, student mentoring, and academic activities.",
   specialization: [
-    "Sports Physiotherapy",
+    
     "Sports Injury Prevention",
     "Sports Injury Rehabilitation",
     "Therapeutic Exercises",
@@ -81,10 +79,10 @@ const facultyMembers: FacultyMember[] = [
   id: 7,
   name: "Dr. Yamuna Devi. S",
   designation: "Assistant Professor",
-  department: "Department of Neuro Sciences",
+  department: " Neuro Sciences",
   image: "/managementand faculty/S. Yamuna Devi.png",
   qualifications: [
-    "BPT",
+   
     "MPT",
     "Pursuing PhD"
   ],
@@ -107,11 +105,11 @@ const facultyMembers: FacultyMember[] = [
   id: 8,
   name: "Dr. Shanmugapriya S.D.",
   designation: "Assistant Professor",
-  department: "Department of Sport Sciences",
+  department: " Sport Sciences",
   image: "/managementand faculty/S. D. Shanmugapriya.png",
   qualifications: [
-    "BPT",
-    "MPT"
+    
+    "MPT",
   ],
   experience:
     "3+ years of clinical experience and 2 years of academic experience.",
@@ -134,10 +132,10 @@ const facultyMembers: FacultyMember[] = [
   id: 9,
   name: "Dr. Sowmya P",
   designation: "Assistant Professor",
-  department: "Department of Cardio Pulmonary Sciences",
+  department: "Cardio Pulmonary Sciences",
   image: "/managementand faculty/P. Sowmya.png",
   qualifications: [
-    "BPT",
+    
     "MPT (Cardiopulmonary Sciences)"
   ],
   experience:
@@ -160,10 +158,10 @@ const facultyMembers: FacultyMember[] = [
   id: 10,
   name: "Dr. Kishore Kumar P",
   designation: "Assistant Professor",
-  department: "Department of Sport Sciences",
+  department: " Sport Sciences",
   image: "/managementand faculty/P. Kishore Kumar.png",
   qualifications: [
-    "BPT",
+    
     "MPT",
     "Pursuing PhD",
     "UGC NET (Physical Education)"
@@ -188,12 +186,12 @@ const facultyMembers: FacultyMember[] = [
  
 {
   id: 11,
-  name: "Dr. Saloni",
+  name: "Dr. Saloni P",
   designation: "Assistant Professor",
-  department: "Department of Cardio Pulmonary Sciences",
+  department: " Cardio Pulmonary Sciences",
   image: "/managementand faculty/T. Saloni.png",
   qualifications: [
-    "BPT",
+    
     "MPT"
   ],
   experience:
@@ -215,10 +213,10 @@ const facultyMembers: FacultyMember[] = [
   id: 12,
   name: "Dr. Ranjitha A",
   designation: "Assistant Professor",
-  department: "Department of Neuro Sciences",
+  department: " Neuro Sciences",
   image: "/managementand faculty/Ranjitha.jpg",
   qualifications: [
-    "BPT",
+    
     "MPT"
   ],
   experience:
@@ -646,6 +644,7 @@ export default function Faculty() {
           color: #e7eee9;
           font-size: 14px;
           line-height: 1.85;
+          text-align: justify;
         }
 
         .faculty-profile-details {
@@ -653,6 +652,7 @@ export default function Faculty() {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 20px;
           margin-top: 22px;
+          
         }
 
         .faculty-profile-details h4 {
@@ -684,6 +684,7 @@ export default function Faculty() {
           font-size: 13px;
           line-height: 1.7;
           overflow-wrap: anywhere;
+          text-align: justify;
         }
 
         .faculty-profile-close {
@@ -1182,7 +1183,7 @@ main p {
                   </p>
 
                   <p className="faculty-card-department">
-                    Department of {faculty.department} Physiotherapy
+                    Department of {faculty.department} 
                   </p>
 
                   <button
