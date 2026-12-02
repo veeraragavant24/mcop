@@ -17,163 +17,244 @@ type FacultyMember = {
 const facultyMembers: FacultyMember[] = [
 
 
-   {
-    id: 5,
-    name: "Sai Kripa Raman",
-    designation: "Assistant Professor",
-    department: "Department of Musculoskeletal Sciences",
-    image: "/managementand faculty/Sai Kripa Raman.png",
-    qualifications: ["BPT", "MPT"],
-    experience: "Academic teaching and clinical practice",
-    specialization: [
-      "Orthopaedic Physiotherapy",
-      "Rehabilitation",
-      "Clinical Practice",
-    ],
-    biography:
-      "Contributes to academic teaching, clinical skill development, and student learning in physiotherapy.",
-    research: "Orthopaedic rehabilitation and physiotherapy education.",
-  },
-   {
-    id: 7,
-    name: "A.Prakash",
-    designation: "Department of Sport Sciences",
-    department: "Neurological",
-    image: " /managementand faculty/A.Prakash.png",
-    qualifications: ["BPT", "MPT"],
-    experience: "Teaching and practical training",
-    specialization: [
-      "Neurological Physiotherapy",
-      "Functional Training",
-      "Patient Care",
-    ],
-    biography:
-      "Focuses on supporting students through structured academic instruction and practical physiotherapy training.",
-    research: "Neurological physiotherapy and functional rehabilitation.",
-  },
-    {
-    id: 4,
-    name: "S.Yamuna Devi",
-    designation: "Assistant Professor",
-    department: "Department of Neuro sciences",
-    image: "/managementand faculty/S. Yamuna Devi.png",
-    qualifications: ["BPT", "MPT (Musculoskeletal Physiotherapy)"],
-    experience: "Teaching and musculoskeletal clinical practice",
-    specialization: [
-      "Musculoskeletal Physiotherapy",
-      "Manual Therapy",
-      "Functional Rehabilitation",
-    ],
-    biography:
-      "Passionate about student mentoring, hands-on clinical training, and helping students apply physiotherapy principles to patient care.",
-    research:
-      "Musculoskeletal rehabilitation, manual therapy, and functional recovery.",
-  },
-   {
-    id: 3,
-    name: "S.D.Shanmugapriya",
-    designation: "Assistant Professor",
-    department: "Department of Sport Sciences",
-    image: "/managementand faculty/S. D. Shanmugapriya.png",
-    qualifications: ["BPT", "MPT (Cardiopulmonary)"],
-    experience: "Teaching and cardiopulmonary physiotherapy",
-    specialization: [
-      "Cardiopulmonary Rehabilitation",
-      "Exercise Therapy",
-      "Clinical Assessment",
-    ],
-    biography:
-      "Supports students in developing practical assessment, therapeutic exercise, and rehabilitation skills for cardiopulmonary care.",
-    research:
-      "Cardiopulmonary rehabilitation, therapeutic exercise, and clinical assessment.",
-  },
-  {
-    id: 2,
-    name: "P.Sowmya",
-    designation: "Associate Professor",
-    department: "Department of Cardio Pulmonary sciences",
-    image: "/managementand faculty/P. Sowmya.png",
-    qualifications: ["BPT", "MPT (Neurology)"],
-    experience: "Academic teaching and neurological rehabilitation",
-    specialization: [
-      "Neurological Rehabilitation",
-      "Movement Disorders",
-      "Patient Rehabilitation",
-    ],
-    biography:
-      "Committed to developing students' clinical reasoning and patient-care skills through academic learning and practical exposure.",
-    research:
-      "Neurological rehabilitation, functional recovery, and physiotherapy education.",
-  },
-   {
-    id: 7,
-    name: "P.Kishore Kumar",
-    designation: "Assistant professor",
-    department: "Department of Sport Sciences",
-    image: "/managementand faculty/P. Kishore Kumar.png",
-    qualifications: ["BPT", "MPT"],
-    experience: "Teaching and practical training",
-    specialization: [
-      "Neurological Physiotherapy",
-      "Functional Training",
-      "Patient Care",
-    ],
-    biography:
-      "Focuses on supporting students through structured academic instruction and practical physiotherapy training.",
-    research: "Neurological physiotherapy and functional rehabilitation.",
-  },
+   
+{
+  id: 5,
+  name: "Sai Kripa Raman",
+  designation: "Associate Professor",
+  department: "Department of Musculoskeletal Sciences",
+  image: "/managementand faculty/Sai Kripa Raman.png",
+  qualifications: [
+    "BPT",
+    "MPT (Orthopaedic Physiotherapy)",
+    "Pursuing PhD"
+  ],
+  experience: "5+ years of teaching experience and 2+ years of clinical experience",
+  specialization: [
+    "Musculoskeletal Physiotherapy",
+    "Orthopaedic Physiotherapy",
+    "Musculoskeletal Rehabilitation",
+    "Evidence-Based Practice",
+    "Low Back Pain",
+    "Knee Osteoarthritis",
+    "Total Knee Replacement (TKR)",
+    "Posture"
+  ],
+  biography:
+    "Dr. Sai Kripa Raman is a musculoskeletal physiotherapist with over 5 years of teaching experience and 2+ years of clinical experience. She completed her Bachelor of Physiotherapy (BPT) and Master of Physiotherapy (MPT – Orthopaedic Physiotherapy) from Lovely Professional University (LPU), Punjab, and is currently pursuing her PhD at the same university. She is passionate about evidence-based practice, musculoskeletal rehabilitation, and physiotherapy education. She actively contributes to academic teaching, clinical skill development, research, and mentoring undergraduate and postgraduate students.",
+  research:
+    "She has published nearly 12 publications, including research articles, book chapters, and magazine contributions. Her research interests include low back pain, knee osteoarthritis, total knee replacement (TKR), and posture. She is also involved in creating educational content to bridge the gap between research and clinical practice. She is committed to developing competent, compassionate, and research-oriented physiotherapy professionals."
+},
+
+ 
+{
+  id: 6,
+  name: "Dr. Prakash. A",
+  designation: "Associate Professor",
+  department: "Department of Sport Sciences",
+  image: "/managementand faculty/A.Prakash.png",
+  qualifications: [
+    "BPT",
+    "MPT (Sports Physiotherapy)",
+    "Certified Sports Manual Therapy (CSMT) Practitioner"
+  ],
+  experience:
+    "Experience in undergraduate teaching, clinical practice, student mentoring, and academic activities.",
+  specialization: [
+    "Sports Physiotherapy",
+    "Sports Injury Prevention",
+    "Sports Injury Rehabilitation",
+    "Therapeutic Exercises",
+    "Athletic Performance",
+    "Manual Mobilization",
+    "Taping Techniques",
+    "Sports Manual Therapy"
+  ],
+  biography:
+    "Dr. Prakash. A completed his Bachelor of Physiotherapy (BPT) in 2017 and Master of Physiotherapy (MPT) in Sports Physiotherapy in 2020 from Dr. M.G.R. Educational and Research Institute, Chennai. He has experience in undergraduate teaching, clinical practice, student mentoring, and academic activities. He is actively involved in clinical supervision, undergraduate research guidance, and physiotherapy education.",
+  research:
+    "He has published research articles in the International Journal of Science and Research (IJSR). His research interests include sports injury prevention, rehabilitation, therapeutic exercises, and athletic performance. He is a Certified Sports Manual Therapy (CSMT) practitioner with additional certifications in manual mobilization and taping techniques."
+},
+
+    
+{
+  id: 7,
+  name: "Dr. Yamuna Devi. S",
+  designation: "Assistant Professor",
+  department: "Department of Neuro Sciences",
+  image: "/managementand faculty/S. Yamuna Devi.png",
+  qualifications: [
+    "BPT",
+    "MPT",
+    "Pursuing PhD"
+  ],
+  experience:
+    "5+ years of clinical experience and 3+ years of academic experience.",
+  specialization: [
+    "Stroke Rehabilitation",
+    "Multiple Sclerosis",
+    "Neuroscience",
+    "Neurological Rehabilitation"
+  ],
+  biography:
+    "Dr. Yamuna Devi. S completed her Bachelor of Physiotherapy (BPT) and Master of Physiotherapy (MPT) from Vels School of Physiotherapy, Chennai. She is currently pursuing her PhD from Vels University. She has over 5 years of clinical experience and more than 3 years of academic experience. She is actively involved in academic activities and clinical practice.",
+  research:
+    "She has published more than 2 research articles. Her areas of research interest include stroke rehabilitation, multiple sclerosis, and neuroscience."
+},
 
   
-  {
-    id: 6,
-    name: "T.Saloni",
-    designation: "Assistant professor",
-    department: "Department of Cardio Pulmonary sciences",
-    image: "/managementand faculty/T. Saloni.png",
-    qualifications: ["BPT", "MPT"],
-    experience: "Teaching and practical training",
-    specialization: [
-      "Neurological Physiotherapy",
-      "Functional Training",
-      "Patient Care",
-    ],
-    biography:
-      "Focuses on supporting students through structured academic instruction and practical physiotherapy training.",
-    research: "Neurological physiotherapy and functional rehabilitation.",
-  },
-    {
-    id: 7,
-    name: "Dr. Ranjitha A",
-    designation: "Assistant professor",
-    department: "Department of Neuro sciences ",
-    image: "",
-    qualifications: ["BPT", "MPT"],
-    experience: "Teaching and practical training",
-    specialization: [
-      "Neurological Physiotherapy",
-      "Functional Training",
-      "Patient Care",
-    ],
-    biography:
-      "Focuses on supporting students through structured academic instruction and practical physiotherapy training.",
-    research: "Neurological physiotherapy and functional rehabilitation.",
-  },  {
-    id: 7,
-    name: "Dr. Athulya",
-    designation: "Clinical Instructor",
-    department: "Neurological",
-    image: "",
-    qualifications: ["BPT", "MPT"],
-    experience: "Teaching and practical training",
-    specialization: [
-      "Neurological Physiotherapy",
-      "Functional Training",
-      "Patient Care",
-    ],
-    biography:
-      "Focuses on supporting students through structured academic instruction and practical physiotherapy training.",
-    research: "Neurological physiotherapy and functional rehabilitation.",
-  },
+{
+  id: 8,
+  name: "Dr. Shanmugapriya S.D.",
+  designation: "Assistant Professor",
+  department: "Department of Sport Sciences",
+  image: "/managementand faculty/S. D. Shanmugapriya.png",
+  qualifications: [
+    "BPT",
+    "MPT"
+  ],
+  experience:
+    "3+ years of clinical experience and 2 years of academic experience.",
+  specialization: [
+    "Sports Physiotherapy",
+    "Sports Injury Prevention",
+    "Sports Injury Rehabilitation",
+    "Return-to-Play Rehabilitation",
+    "Athlete-Centered Care",
+    "Badminton Sports Physiotherapy"
+  ],
+  biography:
+    "Dr. Shanmugapriya S.D. is a sports physiotherapist and a BPT and MPT graduate of Dr. M.G.R. Educational and Research Institute. She has over 3 years of clinical experience and 2 years of academic experience. She works with badminton players at a sports academy, focusing on injury prevention, rehabilitation, and safe return to play. She is passionate about providing evidence-based, athlete-centered care.",
+  research:
+    "Her professional interests include sports injury prevention, rehabilitation, evidence-based physiotherapy, athlete-centered care, and safe return-to-play strategies."
+},
+
+ 
+{
+  id: 9,
+  name: "Dr. Sowmya P",
+  designation: "Assistant Professor",
+  department: "Department of Cardio Pulmonary Sciences",
+  image: "/managementand faculty/P. Sowmya.png",
+  qualifications: [
+    "BPT",
+    "MPT (Cardiopulmonary Sciences)"
+  ],
+  experience:
+    "2+ years of academic experience and 4 years of clinical experience.",
+  specialization: [
+    "Cardiopulmonary Assessment",
+    "Pulmonary Function Testing (PFT)",
+    "VO₂ Max Testing",
+    "BLS and ACLS",
+    "Cardiopulmonary Rehabilitation"
+  ],
+  biography:
+    "Dr. Sowmya P completed her BPT and MPT at SRM College of Physiotherapy, Kattankulathur. She has 2+ years of teaching experience and 4 years of clinical experience. She has guided research projects for over 40 students and actively contributes to academic development.",
+  research:
+    "Her research interests include cardiopulmonary assessment, diagnostic and exercise-testing equipment, pulmonary function testing, and cardiopulmonary simulation training."
+},
+
+
+{
+  id: 10,
+  name: "Dr. Kishore Kumar P",
+  designation: "Assistant Professor",
+  department: "Department of Sport Sciences",
+  image: "/managementand faculty/P. Kishore Kumar.png",
+  qualifications: [
+    "BPT",
+    "MPT",
+    "Pursuing PhD",
+    "UGC NET (Physical Education)"
+  ],
+  experience:
+    "2+ years of clinical experience as a sports physiotherapist, including work with TNBA and various sports tournaments.",
+  specialization: [
+    "Sports Physiotherapy",
+    "ACL Rehabilitation",
+    "Sports Injury Prevention",
+    "Cricket, Badminton and Football",
+    "Athletic Injury Management"
+  ],
+  biography:
+    "Dr. Kishore Kumar P completed his BPT and MPT at Jaya College of Physiotherapy, affiliated with Dr. M.G.R. Medical University, and is pursuing his PhD at Saveetha University. He has worked with the Tamil Nadu Badminton Association (TNBA) and various sports tournaments as a sports physiotherapist.",
+  research:
+    "He has published around 10 research publications and guides undergraduate research students. His research interests include sports sciences, ACL rehabilitation, and injury prevention."
+},
+
+
+  
+ 
+{
+  id: 11,
+  name: "Dr. Saloni",
+  designation: "Assistant Professor",
+  department: "Department of Cardio Pulmonary Sciences",
+  image: "/managementand faculty/T. Saloni.png",
+  qualifications: [
+    "BPT",
+    "MPT"
+  ],
+  experience:
+    "3+ years of clinical experience.",
+  specialization: [
+    "Cardiopulmonary Rehabilitation",
+    "Cardiac Exercise Tolerance Testing",
+    "Post-Operative Rehabilitation",
+    "Cardiopulmonary Physiotherapy"
+  ],
+  biography:
+    "Dr. Saloni completed her BPT at Dr. M.G.R. Educational and Research Institute, Chennai, and her MPT at Madha College of Physiotherapy. She has over 3 years of clinical experience in physiotherapy.",
+  research:
+    "Her areas of interest include cardiac exercise tolerance testing, cardiopulmonary rehabilitation, and post-operative rehabilitation."
+},
+
+   
+{
+  id: 12,
+  name: "Dr. Ranjitha A",
+  designation: "Assistant Professor",
+  department: "Department of Neuro Sciences",
+  image: "/managementand faculty/Ranjitha.jpg",
+  qualifications: [
+    "BPT",
+    "MPT"
+  ],
+  experience:
+    "3+ years of clinical experience.",
+  specialization: [
+    "Stroke Rehabilitation",
+    "Neurosciences",
+    "Neurorehabilitation"
+  ],
+  biography:
+    "Dr. Ranjitha A completed her BPT and MPT at Madha College of Physiotherapy, affiliated with The Dr. M.G.R. Medical University. She has over 3 years of clinical experience in physiotherapy.",
+  research:
+    "Her areas of interest include stroke rehabilitation, neurosciences, and neurorehabilitation."
+},
+
+{
+  id: 13,
+  name: "Dr. Athulya",
+  designation: "Clinical Instructor",
+  department: "Physiotherapy",
+  image: "/managementand faculty/Athulya.png",
+  qualifications: [
+    "BPT"
+  ],
+  experience:
+    "8+ years of clinical experience.",
+  specialization: [
+    "Clinical Physiotherapy",
+    "Patient Care",
+    "Clinical Practice"
+  ],
+  biography:
+    "Dr. Athulya completed her Bachelor of Physiotherapy (BPT) and has over 8 years of clinical experience in physiotherapy.",
+  research:
+    "Focused on clinical practice and patient care."
+},
 
  
 ];

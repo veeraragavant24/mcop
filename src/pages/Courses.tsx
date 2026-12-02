@@ -583,12 +583,12 @@ export default function Courses({ onEnquiryClick }: CoursesProps) {
           color: var(--forest-800);
         }
 
-        .crs-detail-text {
-          margin: 0;
-          font-size: 14px;
-          line-height: 1.625;
-          color: var(--text-black);
-        }
+        .crs-course-desc {
+  margin: 0 0 24px;
+  color: var(--text-black);
+  line-height: 1.625;
+  text-align: justify;
+}
 
         .crs-duration-grid {
           display: grid;

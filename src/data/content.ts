@@ -21,7 +21,7 @@ export const courses: Course[] = [
     eligibility:
       'need to pass Class12 with Physics, Chemistry, and Biology, meet the minimum aggregate marks, be at least 17 years old, and follow the admission route (NEET UG is compulsory)',
     description:
-      'Our undergraduate programme gives students a complete grounding in physiotherapy, from the basic sciences through to hands-on patient care. Here is what it includes:',
+      'As per NCAHP Curriculum, The Bachelor of Physiotherapy course (BPT)is a five-year programme that includes a one-year rotatory internship, with admission through NEET. The first four years combine classroom, laboratory and clinical teaching. Every year of this course is competency-based, with learning outcomes graded from knowing to performing independently and taught through lectures, dissection, lab work, simulation and hands-on practice. The final year is spent in clinical departments with documentation, twelve mandatory case presentations and a project, graded on attendance, logbook and project viva rather than a university exam, and the completion certificate is required for registration to practise.',
     icon: 'GraduationCap',
   },
   {
@@ -31,7 +31,7 @@ export const courses: Course[] = [
     duration: '2 Years',
     eligibility: MPT_ELIGIBILITY,
     description:
-      'All of our postgraduate programmes share a strong academic culture. Students take part in weekly journal clubs, academic seminars, clinical case discussions and community outreach camps. We offer four specialisations.',
+      'The Master of Physiotherapy (MPT) is a two-year full-time postgraduate programme open to BPT graduates from a recognised university, with admission through a university entrance test and counselling. Students specialise in one area, such as sports sciences, musculoskeletal sciences, neurosciences or cardio-pulmonary sciences. Year 1 - common papers with a first specialty paper on physical and functional diagnosis. Year 2 - exercise physiology and two further specialty papers, including recent advances. A dissertation runs across both years and has to be submitted at least three months before the final examinations, and every candidate must present at least two conference papers.',
     icon: 'Award',
   },
 ];

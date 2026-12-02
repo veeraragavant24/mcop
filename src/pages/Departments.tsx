@@ -54,7 +54,7 @@ const departments: Department[] = [
       'The Department of Orthopedics and Sports Physiotherapy focuses on the assessment, treatment, and rehabilitation of musculoskeletal conditions. Students develop practical knowledge in manual therapy, therapeutic exercise, sports injury management, and post-surgical rehabilitation.',
     focusAreas: [
       'Manual therapy techniques',
-      'Sports injury rehabilitation',
+      
       'Post-surgical recovery',
       'Posture and ergonomics',
       'Functional movement training',
@@ -62,13 +62,13 @@ const departments: Department[] = [
     training: [
       'Hands-on clinical exposure in rehabilitation settings',
       'Case-based learning and supervised practice',
-      'Sports injury assessment and management',
+      
       'Pre- and post-surgical rehabilitation techniques',
     ],
     facilities: [
       'Musculoskeletal assessment facilities',
       'Therapeutic exercise equipment',
-      'Sports rehabilitation training',
+      
     ],
     laboratories: [
       { name: 'Musculoskeletal Rehabilitation Lab', image: '/images/departments/msk-lab.jpg' },
@@ -163,24 +163,24 @@ const departments: Department[] = [
     hod: 'Department Faculty',
     qualification: 'Faculty details to be updated',
     overview:
-      'Pediatric Physiotherapy focuses on movement, physical development, and functional participation in children. Students learn about age-appropriate assessment, developmental milestones, therapeutic play, and family-centred rehabilitation approaches.',
+      'Sports science focuses on movement, physical activities, sports specific endurance training and performance. it also focuses on post operative sports specific rehabilitation',
     focusAreas: [
-      'Child development assessment',
-      'Motor milestone evaluation',
-      'Pediatric movement training',
-      'Therapeutic play',
-      'Functional mobility',
+      ' performance and agility assessment',
+      'post operative sports specific treatment',
+      'functional training.',
+      
     ],
     training: [
-      'Developmental assessment practice',
-      'Age-appropriate movement exercises',
-      'Therapeutic play techniques',
-      'Family-centred rehabilitation learning',
+      ' On field Assessment',
+      'On field Management',
+      'Post Operative management',
+      'Performance Training and Agility Training',
     ],
     facilities: [
-      'Pediatric assessment equipment',
-      'Child-friendly therapy resources',
-      'Developmental training equipment',
+      'sports specific assessment and treatment',
+      'Taping Techniques',
+      'On field Training',
+      'Multi Gym Facilities  ',
     ],
     laboratories: [
       { name: 'Pediatric Physiotherapy Lab', image: '/images/departments/pediatric-lab.jpg' },
@@ -771,6 +771,7 @@ export default function Departments() {
           color: var(--banner-text);
           font-size: 14px;
           line-height: 1.85;
+          
         }
 
         .dept-banner-accent {
@@ -785,14 +786,28 @@ export default function Departments() {
         /* DETAILS */
 
         .dept-info-grid,
-        .dept-bottom-grid {
-          display: grid;
-          grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-          gap: 20px;
-          margin-top: 20px;
-        }
+ /* TRAINING & FACILITIES - SIDE BY SIDE */
 
-        .dept-bottom-grid { grid-template-columns: minmax(0, 1fr); }
+.dept-bottom-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 20px;
+  width: 100%;
+  margin-top: 20px;
+  align-items: stretch;
+}
+
+.dept-bottom-grid > .dept-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .dept-bottom-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
 
         .dept-panel {
           min-width: 0;
@@ -833,27 +848,7 @@ export default function Departments() {
           background: linear-gradient(145deg, #FFF1C7, #FFFFFF);
         }
 
-        .dept-hod-label {
-          margin: 0 0 5px;
-          color: #99700C;
-          font-size: 10px;
-          font-weight: 900;
-          letter-spacing: 1.3px;
-          text-transform: uppercase;
-        }
-
-        .dept-hod h3 {
-          margin: 0;
-          color: var(--dept-green);
-          font: 700 19px/1.35 Georgia, serif;
-        }
-
-        .dept-hod p:last-child {
-          margin: 5px 0 0;
-          color: var(--dept-paragraph);
-          font-size: 12px;
-          line-height: 1.6;
-        }
+        
 
         .dept-section-title {
           margin: 0 0 15px;
@@ -861,13 +856,13 @@ export default function Departments() {
           font: 700 23px/1.3 Georgia, serif;
         }
 
-        .dept-overview {
-          margin: 0;
-          color: var(--dept-paragraph);
-          font-size: 14px;
-          line-height: 1.9;
-        }
-
+      .dept-overview {
+  margin: 0;
+  color: var(--dept-paragraph);
+  font-size: 14px;
+  line-height: 1.9;
+  text-align: justify;
+}
         .dept-focus-panel {
           background: linear-gradient(145deg, #FFFFFF, #F7FBF7);
         }
@@ -1221,17 +1216,7 @@ export default function Departments() {
           {/* OVERVIEW + FOCUS AREAS */}
           <div className="dept-info-grid">
             <article className="dept-panel dept-reveal from-left">
-              <div className="dept-hod">
-                <div className="dept-hod-icon">
-                  <UserRound size={27} />
-                </div>
-
-                <div>
-                  <p className="dept-hod-label">Head of Department</p>
-                  <h3>{department.hod}</h3>
-                  <p>{department.qualification}</p>
-                </div>
-              </div>
+             
 
               <h3 className="dept-section-title">Department Overview</h3>
 
@@ -1252,42 +1237,54 @@ export default function Departments() {
             </article>
           </div>
 
-          {/* TRAINING + FACILITIES */}
-          <div className="dept-bottom-grid">
-            <article className="dept-panel dept-reveal from-left">
-              <h3 className="dept-subheading">
-                <span className="dept-subheading-icon">
-                  <GraduationCap size={20} />
-                </span>
-                Clinical Training & Learning
-              </h3>
+          
+{/* TRAINING + FACILITIES - INDIVIDUAL CARDS */}
+<div className="dept-bottom-grid">
 
-              <ul className="dept-training-list">
-                {department.training.map((item) => (
-                  <li key={item}>
-                    <CheckCircle2 className="dept-check" size={17} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+  {/* LEFT CARD - Department Facilities */}
+  <article className="dept-panel dept-reveal from-left">
 
-              <h3 className="dept-subheading" style={{ marginTop: 26 }}>
-                <span className="dept-subheading-icon">
-                  <Stethoscope size={19} />
-                </span>
-                Department Facilities
-              </h3>
+    <h3 className="dept-subheading">
+      <span className="dept-subheading-icon">
+        <Stethoscope size={19} />
+      </span>
+      Department Facilities
+    </h3>
 
-              <ul className="dept-facility-list">
-                {department.facilities.map((item) => (
-                  <li key={item}>
-                    <CheckCircle2 className="dept-check" size={17} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
+    <ul className="dept-facility-list">
+      {department.facilities.map((item) => (
+        <li key={item}>
+          <CheckCircle2 className="dept-check" size={17} />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+
+  </article>
+
+  {/* RIGHT CARD - Clinical Training & Learning */}
+  <article className="dept-panel dept-reveal from-right">
+
+    <h3 className="dept-subheading">
+      <span className="dept-subheading-icon">
+        <GraduationCap size={20} />
+      </span>
+      Clinical Training & Learning
+    </h3>
+
+    <ul className="dept-training-list">
+      {department.training.map((item) => (
+        <li key={item}>
+          <CheckCircle2 className="dept-check" size={17} />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+
+  </article>
+
+</div>
+
         </div>
       </div>
     </section>
