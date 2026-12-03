@@ -1,10 +1,15 @@
-
 import { useCallback, useEffect, useState } from 'react';
 import { Calendar, ArrowRight, X, RefreshCw } from 'lucide-react';
 import {
   getNewsEvents,
   type NewsEventItem,
 } from '@/services/newsEventsApi';
+
+/* Seconds each card takes to pass by. Increase for slower movement. */
+const SECONDS_PER_CARD = 6;
+
+/* Minimum cards in one loop so the track always fills the screen. */
+const MIN_CARDS_PER_LOOP = 6;
 
 export default function NewsEvents() {
   const [selected, setSelected] = useState<NewsEventItem | null>(null);
@@ -74,26 +79,53 @@ export default function NewsEvents() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  const upcomingEvents = newsItems
-    .filter((item) => {
-      if (item.type?.trim().toLowerCase() !== 'event') {
-        return false;
-      }
+  const getDayValue = (date: string): number | null => {
+    const parsed = new Date(date);
 
-      const eventDate = new Date(item.date);
+    if (Number.isNaN(parsed.getTime())) {
+      return null;
+    }
 
-      if (Number.isNaN(eventDate.getTime())) {
-        return false;
-      }
+    parsed.setHours(0, 0, 0, 0);
+    return parsed.getTime();
+  };
 
-      eventDate.setHours(0, 0, 0, 0);
-      return eventDate >= today;
-    })
-    .sort(
-      (a, b) =>
-        new Date(a.date).getTime() -
-        new Date(b.date).getTime()
-    );
+  const isEvent = (item: NewsEventItem) =>
+    item.type?.trim().toLowerCase() === 'event';
+
+  /* NEWS: every item that is not an event, newest first. */
+  const newsOnly = newsItems
+    .filter((item) => !isEvent(item))
+    .sort((a, b) => {
+      const aTime = getDayValue(a.date);
+      const bTime = getDayValue(b.date);
+
+      if (aTime === null && bTime === null) return 0;
+      if (aTime === null) return 1;
+      if (bTime === null) return -1;
+
+      return bTime - aTime;
+    });
+
+  /* EVENTS: all events (nothing hidden by date; only the admin deletes).
+     Upcoming first (soonest first), then past (most recent first). */
+  const allEvents = newsItems.filter(isEvent).sort((a, b) => {
+    const aTime = getDayValue(a.date);
+    const bTime = getDayValue(b.date);
+
+    if (aTime === null && bTime === null) return 0;
+    if (aTime === null) return 1;
+    if (bTime === null) return -1;
+
+    const aUpcoming = aTime >= today.getTime();
+    const bUpcoming = bTime >= today.getTime();
+
+    if (aUpcoming && bUpcoming) return aTime - bTime;
+    if (aUpcoming) return -1;
+    if (bUpcoming) return 1;
+
+    return bTime - aTime;
+  });
 
   const renderImage = (
     item: NewsEventItem,
@@ -114,10 +146,88 @@ export default function NewsEvents() {
     ) : (
       <div
         className={`${className} news-image-placeholder`}
-        aria-label="No event image"
+        aria-label="No image"
       >
         <Calendar size={30} />
         <span>Madha College</span>
+      </div>
+    );
+  };
+
+  const renderCard = (
+    item: NewsEventItem,
+    key: string,
+    isClone: boolean
+  ) => (
+    <article
+      className="news-event-card"
+      key={key}
+      aria-hidden={isClone || undefined}
+    >
+      {renderImage(item, 'news-event-image')}
+
+      <div className="news-event-card-body">
+        <div className="news-event-date">
+          <Calendar size={16} />
+          <span>{formatDate(item.date)}</span>
+        </div>
+
+        <span className="news-category">{item.type}</span>
+
+        <div className="news-event-content">
+          <h3>{item.title}</h3>
+          <p>{item.excerpt}</p>
+        </div>
+
+        <button
+          className="news-details-button"
+          type="button"
+          tabIndex={isClone ? -1 : undefined}
+          onClick={() => setSelected(item)}
+        >
+          View Details
+          <ArrowRight size={16} />
+        </button>
+      </div>
+    </article>
+  );
+
+  /* Moving row: cards slide left to right in an endless loop.
+     Hover pauses it; moving the mouse away resumes it. */
+  const renderMarquee = (
+    items: NewsEventItem[],
+    prefix: string,
+    emptyText: string
+  ) => {
+    if (items.length === 0) {
+      return <p className="news-empty">{emptyText}</p>;
+    }
+
+    const repeatCount = Math.max(
+      1,
+      Math.ceil(MIN_CARDS_PER_LOOP / items.length)
+    );
+
+    const loopItems: NewsEventItem[] = [];
+    for (let i = 0; i < repeatCount; i += 1) {
+      loopItems.push(...items);
+    }
+
+    const duration = loopItems.length * SECONDS_PER_CARD;
+
+    return (
+      <div className="news-marquee">
+        <div
+          className="news-marquee-track"
+          style={{ animationDuration: `${duration}s` }}
+        >
+          {loopItems.map((item, index) =>
+            renderCard(item, `${prefix}-a-${index}-${item.id}`, index >= items.length)
+          )}
+          {loopItems.map((item, index) =>
+            renderCard(item, `${prefix}-b-${index}-${item.id}`, true)
+          )}
+        </div>
       </div>
     );
   };
@@ -149,6 +259,7 @@ export default function NewsEvents() {
           min-height: 400px;
           background: #fff;
           color: #17392f;
+          overflow-x: hidden;
         }
 
         .news-container {
@@ -195,7 +306,7 @@ export default function NewsEvents() {
           box-shadow: 0 0 12px var(--news-gold-glow);
         }
 
-        /* EVENTS SECTION */
+        /* SECTIONS */
 
         .news-section {
           padding: 48px 0 12px;
@@ -212,22 +323,56 @@ export default function NewsEvents() {
           font-weight: 700;
         }
 
-        .news-event-grid {
-          display: grid;
-          grid-template-columns:
-            repeat(auto-fill, minmax(min(100%, 320px), 340px));
-          justify-content: start;
-          align-items: stretch;
-          gap: 26px;
+        /* MOVING CARDS (LEFT TO RIGHT LOOP) */
+
+        .news-marquee {
+          position: relative;
+          width: auto;
+          /* extend a little to the right; left edge stays under the heading */
+          margin-right: -400px;
+          overflow: hidden;
+          /* room so the hover lift and glow are not clipped */
+          padding: 14px 0 26px;
         }
 
-        /* EVENT CARD */
+        .news-marquee-track {
+          display: flex;
+          width: max-content;
+          align-items: stretch;
+          animation-name: news-marquee-ltr;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+          animation-play-state: running;
+          will-change: transform;
+        }
+
+        /* Mouse over (or finger held down) = stop. Release = move again. */
+        .news-marquee:hover .news-marquee-track,
+        .news-marquee:active .news-marquee-track,
+        .news-marquee:focus-within .news-marquee-track {
+          animation-play-state: paused;
+        }
+
+        /* Moves from left to right: starts shifted left by one full set
+           and slides right back to the start, then repeats seamlessly. */
+        @keyframes news-marquee-ltr {
+          from {
+            transform: translateX(-50%);
+          }
+          to {
+            transform: translateX(0);
+          }
+        }
+
+        /* EVENT / NEWS CARD */
 
         .news-event-card {
           position: relative;
           display: flex;
-          width: 100%;
+          flex: 0 0 320px;
+          width: 320px;
           min-width: 0;
+          margin-right: 26px;
           flex-direction: column;
           overflow: hidden;
           border: 1px solid rgba(216, 181, 76, 0.62);
@@ -307,6 +452,10 @@ export default function NewsEvents() {
           font-size: 14px;
           line-height: 1.7;
           overflow-wrap: anywhere;
+          display: -webkit-box;
+          -webkit-line-clamp: 4;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
         }
 
         /* BUTTONS */
@@ -484,15 +633,6 @@ export default function NewsEvents() {
           overflow-wrap: anywhere;
         }
 
-        /* TABLET */
-
-        @media (max-width: 900px) {
-          .news-event-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
-          }
-        }
-
         /* MOBILE */
 
         @media (max-width: 560px) {
@@ -508,14 +648,19 @@ export default function NewsEvents() {
             font-size: 24px;
           }
 
-          .news-event-grid {
-            grid-template-columns: 1fr;
-            gap: 20px;
+          .news-marquee {
+            margin-right: -4vw;
+          }
+
+          .news-event-card {
+            flex-basis: 270px;
+            width: 270px;
+            margin-right: 18px;
           }
 
           .news-event-image {
-            height: 220px;
-            flex-basis: 220px;
+            height: 170px;
+            flex-basis: 170px;
           }
 
           .news-event-card-body {
@@ -527,9 +672,17 @@ export default function NewsEvents() {
           }
         }
 
-        /* REDUCED MOTION ACCESSIBILITY */
+        /* REDUCED MOTION: stop auto-moving, let the person scroll sideways */
 
         @media (prefers-reduced-motion: reduce) {
+          .news-marquee {
+            overflow-x: auto;
+          }
+
+          .news-marquee-track {
+            animation: none;
+          }
+
           .news-event-card {
             transition: none;
           }
@@ -583,54 +736,34 @@ export default function NewsEvents() {
         </section>
       ) : (
         <>
-          {/* UPCOMING EVENTS */}
+          {/* 1. NEWS (moving cards) */}
           <section className="news-section">
             <div className="news-container">
               <div className="news-section-heading">
-                <h2>Upcoming Events</h2>
+                <h2>News</h2>
                 <div className="news-accent-line" />
               </div>
 
-              {upcomingEvents.length === 0 ? (
-                <p className="news-empty">
-                  No upcoming events at the moment.
-                </p>
-              ) : (
-                <div className="news-event-grid">
-                  {upcomingEvents.map((item) => (
-                    <article
-                      className="news-event-card"
-                      key={item.id}
-                    >
-                      {renderImage(item, 'news-event-image')}
+              {renderMarquee(
+                newsOnly,
+                'news',
+                'No news at the moment.'
+              )}
+            </div>
+          </section>
 
-                      <div className="news-event-card-body">
-                        <div className="news-event-date">
-                          <Calendar size={16} />
-                          <span>{formatDate(item.date)}</span>
-                        </div>
+          {/* 2. EVENTS (moving cards) */}
+          <section className="news-section">
+            <div className="news-container">
+              <div className="news-section-heading">
+                <h2>Events</h2>
+                <div className="news-accent-line" />
+              </div>
 
-                        <span className="news-category">
-                          {item.type}
-                        </span>
-
-                        <div className="news-event-content">
-                          <h3>{item.title}</h3>
-                          <p>{item.excerpt}</p>
-                        </div>
-
-                        <button
-                          className="news-details-button"
-                          type="button"
-                          onClick={() => setSelected(item)}
-                        >
-                          View Details
-                          <ArrowRight size={16} />
-                        </button>
-                      </div>
-                    </article>
-                  ))}
-                </div>
+              {renderMarquee(
+                allEvents,
+                'events',
+                'No events at the moment.'
               )}
             </div>
           </section>
@@ -649,7 +782,7 @@ export default function NewsEvents() {
         </>
       )}
 
-      {/* EVENT DETAILS MODAL */}
+      {/* DETAILS MODAL */}
       {selected && (
         <div
           className="news-modal-overlay"

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Facebook, Instagram, Phone, Mail } from 'lucide-react';
+import { Facebook, Instagram, Phone, Mail, Youtube } from 'lucide-react';
 
 type BgTheme = 'light' | 'dark';
 
 const items = [
-  { icon: Facebook, label: 'Facebook', href: 'https://facebook.com', external: true },
-  { icon: Instagram, label: 'Instagram', href: 'https://instagram.com', external: true },
+  { icon: Youtube, label: 'Youtube', href: 'https://youtube.com/@madhacollegeofphysiotherapy?si=RG8sq2Oiy9TBNAHH', external: true },
+  { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/mcop_1998?avpt=MWZoMHJvcnA3OHdxaA==', external: true },
   { icon: Phone, label: 'Call us', href: 'tel:+910000000000', external: false },
   { icon: Mail, label: 'Email us', href: 'mailto:info@madhacollege.edu', external: false },
 ];

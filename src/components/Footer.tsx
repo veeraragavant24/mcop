@@ -52,7 +52,12 @@ export default function Footer({ onEnquiryClick }: FooterProps) {
   ];
 
   const hideEnquiry = hideEnquiryPaths.includes(location.pathname);
-
+const socialLinks = [
+  { icon: Facebook, label: 'Facebook', href: '' },
+  { icon: Twitter, label: 'Twitter', href: '' },
+  { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/mcop_1998?avpt=MWZoMHJvcnA3OHdxaA==' },
+  { icon: Youtube, label: 'YouTube', href: 'https://youtube.com/@madhacollegeofphysiotherapy?si=RG8sq2Oiy9TBNAHH' },
+];
   return (
     <footer className="bg-forest-900 text-gray-300">
       {/* CTA band (hidden on Management, Principal, Faculty) */}
@@ -98,18 +103,22 @@ export default function Footer({ onEnquiryClick }: FooterProps) {
               rehabilitation professionals.
             </p>
 
-            <div className="flex items-center gap-3 mt-6">
-              {[Facebook, Twitter, Instagram, Youtube].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-10 h-10 rounded-lg bg-forest-800 hover:bg-gold-500 hover:text-forest-900 flex items-center justify-center transition-all duration-300"
-                  aria-label="Social media link"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
+           <div className="flex items-center gap-3 mt-6">
+  {socialLinks
+    .filter((social) => social.href)
+    .map(({ icon: Icon, label, href }) => (
+      <a
+        key={label}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-10 h-10 rounded-lg bg-forest-800 hover:bg-gold-500 hover:text-forest-900 flex items-center justify-center transition-all duration-300"
+        aria-label={label}
+      >
+        <Icon className="w-4 h-4" />
+      </a>
+    ))}
+</div>
           </div>
 
           {/* Link sections */}
