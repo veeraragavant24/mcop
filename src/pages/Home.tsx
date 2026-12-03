@@ -63,6 +63,34 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Microscope,
 };
 
+
+const MAP_URL =
+  'https://www.google.com/maps/place/The+Madha+College+of+Physiotherapy/@12.9906114,80.0862675,18z/data=!4m12!1m5!8m4!1e2!2s110588886400901081107!3m1!1e1!3m5!1s0x3a528aa796adfd93:0x8cda11c3ebfdedea!8m2!3d12.9914198!4d80.0864358!16s%2Fg%2F1tp8ygq_?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D';
+
+const contactItems = [
+  {
+    icon: MapPin,
+    title: 'Visit Us',
+    text: 'Madha Educational Group Campus, Chennai, Tamil Nadu, India',
+    href: MAP_URL,
+    external: true,
+  },
+  {
+    icon: Phone,
+    title: 'Call Us',
+    text: '+91 9677073534',
+    href: 'tel:+919677073534',
+    external: false,
+  },
+  {
+    icon: Mail,
+    title: 'Email Us',
+    text: 'madhaphysio1998@gmail.com',
+    href: 'mailto:madhaphysio1998@gmail.com',
+    external: false,
+  },
+];
+
 export default function Home({ onEnquiryClick }: HomeProps) {
   const [selectedGallery, setSelectedGallery] = useState<number | null>(null);
 
@@ -413,24 +441,25 @@ export default function Home({ onEnquiryClick }: HomeProps) {
 
       {/* Quick contact strip (dark background: text stays light) */}
       <ScrollReveal direction="up" as="section" className="bg-forest-800 py-12">
-        <div className="container-mcp grid md:grid-cols-3 gap-6">
-          {[
-            { icon: MapPin, title: 'Visit Us', text: 'Madha Educational Group Campus, Chennai, Tamil Nadu, India' },
-            { icon: Phone, title: 'Call Us', text: '+91 9677073534' },
-            { icon: Mail, title: 'Email Us', text: 'madhaphysio1998@gmail.com' },
-          ].map((item) => (
-            <div key={item.title} className="premium-hover-card flex items-start gap-4 p-5 rounded-xl bg-forest-900/50">
-              <div className="w-12 h-12 rounded-lg bg-gold-500 flex items-center justify-center shrink-0">
-                <item.icon className="w-6 h-6 text-forest-900" />
-              </div>
-              <div>
-                <p className="text-white font-semibold mb-1">{item.title}</p>
-                <p className="text-sm text-gray-400">{item.text}</p>
-              </div>
-            </div>
-          ))}
+  <div className="container-mcp grid md:grid-cols-3 gap-6">
+    {contactItems.map((item) => (
+      <a
+        key={item.title}
+        href={item.href}
+        {...(item.external && { target: '_blank', rel: 'noopener noreferrer' })}
+        className="premium-hover-card flex items-start gap-4 p-5 rounded-xl bg-forest-900/50"
+      >
+        <div className="w-12 h-12 rounded-lg bg-gold-500 flex items-center justify-center shrink-0">
+          <item.icon className="w-6 h-6 text-forest-900" />
         </div>
-      </ScrollReveal>
+        <div>
+          <p className="text-white font-semibold mb-1">{item.title}</p>
+          <p className="text-sm text-gray-400">{item.text}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</ScrollReveal>
 
       {/* Lightbox for gallery preview */}
       {selectedGallery !== null && (

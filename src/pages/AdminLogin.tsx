@@ -104,62 +104,63 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Left panel - branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-forest-700 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.pexels.com/photos/20860622/pexels-photo-20860622.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-            alt="Physiotherapy"
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-forest-900/90 to-forest-700/80" />
-        </div>
+   {/* Left panel - branding */}
+<div className="hidden lg:flex lg:w-1/2 bg-forest-700 relative overflow-hidden">
+  <div className="absolute inset-0">
+    <img
+      src="https://images.pexels.com/photos/20860622/pexels-photo-20860622.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+      alt="Physiotherapy"
+      className="w-full h-full object-cover opacity-20"
+    />
+    <div className="absolute inset-0 bg-gradient-to-br from-forest-900/90 to-forest-700/80" />
+  </div>
 
-        <div className="relative z-10 flex flex-col justify-center p-16 text-white">
-          <Link to="/" className="flex items-center gap-3 mb-12">
-            <div className="w-12 h-12 rounded-full bg-gold-500 flex items-center justify-center">
-              <Heart className="w-6 h-6 text-forest-900" />
-            </div>
-            <div>
-              <p className="font-serif text-lg font-bold">Madha College</p>
-              <p className="text-xs text-gold-400 font-medium tracking-wide">
-                OF PHYSIOTHERAPY
-              </p>
-            </div>
-          </Link>
-
-          <h1 className="text-4xl font-bold mb-4 leading-tight">
-            Admin Portal
-          </h1>
-
-          <p className="text-gray-300 leading-relaxed mb-8 max-w-md">
-            Secure access for authorized administrative personnel to manage
-            website content, announcements, admissions enquiries, and academic
-            information.
-          </p>
-
-          <div className="space-y-4 max-w-md">
-            {[
-              { icon: ShieldCheck, text: 'Manage news, events, and announcements' },
-              { icon: ShieldCheck, text: 'Review admission enquiries and applications' },
-              { icon: ShieldCheck, text: 'Update course and department information' },
-              { icon: ShieldCheck, text: 'Oversee gallery and media content' },
-            ].map((item) => (
-              <div key={item.text} className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-forest-800 flex items-center justify-center shrink-0">
-                  <item.icon className="w-5 h-5 text-gold-500" />
-                </div>
-                <span className="text-sm text-gray-200">{item.text}</span>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-xs text-gray-500 mt-12">
-            © {new Date().getFullYear()} Madha College of Physiotherapy. All
-            rights reserved.
-          </p>
-        </div>
+  <div className="relative z-10 flex flex-col justify-center p-16 text-white">
+    <Link to="/" className="flex items-center gap-4 mb-12">
+      <img
+        src="/logos/whitelogo.png"
+        alt="Madha College of Physiotherapy Logo"
+        className="w-20 h-20 object-contain shrink-0"
+      />
+      <div>
+        <p className="font-serif text-5xl font-bold">Madha College</p>
+        <p className="text-xl text-gold-400 font-medium tracking-wide">
+          OF PHYSIOTHERAPY
+        </p>
       </div>
+    </Link>
+
+    <h1 className="text-3xl font-bold mb-4 leading-tight">Admin Portal</h1>
+
+    <p className="text-gray-300 leading-relaxed mb-8 max-w-md">
+      Secure access for authorized administrative personnel to manage
+      website content, announcements, admissions enquiries, and academic
+      information.
+    </p>
+
+    <div className="space-y-4 max-w-md">
+      {[
+        { icon: ShieldCheck, text: 'Manage news, events, and announcements' },
+        { icon: ShieldCheck, text: 'Review admission enquiries and applications' },
+        { icon: ShieldCheck, text: 'Update course and department information' },
+        { icon: ShieldCheck, text: 'Oversee gallery and media content' },
+      ].map((item) => (
+        <div key={item.text} className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-forest-800 flex items-center justify-center shrink-0">
+            <item.icon className="w-5 h-5 text-gold-500" />
+          </div>
+          <span className="text-sm text-gray-200">{item.text}</span>
+        </div>
+      ))}
+    </div>
+
+    <p className="text-xs text-gray-500 mt-12">
+      © {new Date().getFullYear()} Madha College of Physiotherapy. All
+      rights reserved.
+    </p>
+  </div>
+</div>
+
 
       {/* Right panel - login form */}
       <div className="flex-1 flex items-center justify-center p-8 bg-forest-50">

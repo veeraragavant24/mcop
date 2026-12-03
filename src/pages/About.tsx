@@ -548,28 +548,7 @@ To establish a center for excellence in physiotherapy that would offer outstandi
         </div>
       </section>
 
-      {/* Madha Educational Group (dark background: text stays light so it remains readable) */}
-      <section className="bg-forest-700 py-16">
-        <div className="container-mcp text-center">
-          <ScrollReveal direction="scale">
-            <Building2 className="w-12 h-12 text-gold-500 mx-auto mb-4" />
 
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
-              Part of Madha Educational Group
-            </h2>
-
-            <p className="text-gray-300 max-w-2xl mx-auto mb-6">
-              Explore the educational heritage and institutional network that
-              supports our college.
-            </p>
-
-            <Link to="/madha-group" className="btn-primary">
-              About Madha Group
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
     </div>
   );
 }

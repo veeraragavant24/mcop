@@ -35,13 +35,23 @@ const footerSections = [
 interface FooterProps {
   onEnquiryClick: () => void;
 }
+const MAP_URL =
+  'https://www.google.com/maps/place/The+Madha+College+of+Physiotherapy/@12.9906114,80.0862675,18z/data=!4m12!1m5!8m4!1e2!2s110588886400901081107!3m1!1e1!3m5!1s0x3a528aa796adfd93:0x8cda11c3ebfdedea!8m2!3d12.9914198!4d80.0864358!16s%2Fg%2F1tp8ygq_?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D';
 
 export default function Footer({ onEnquiryClick }: FooterProps) {
   const location = useLocation();
 
-  const hideEnquiry = ['/management', '/principal', '/faculty', '/courses', '/contact','/facilities','/Home'].includes(
-    location.pathname
-  );
+  const hideEnquiryPaths = [
+    '/',
+    '/management',
+    '/principal',
+    '/faculty',
+    '/courses',
+    '/contact',
+    '/facilities',
+  ];
+
+  const hideEnquiry = hideEnquiryPaths.includes(location.pathname);
 
   return (
     <footer className="bg-forest-900 text-gray-300">
@@ -123,21 +133,30 @@ export default function Footer({ onEnquiryClick }: FooterProps) {
         </div>
 
         {/* Contact row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10 pt-8 border-t border-forest-800">
-          <div className="flex items-start gap-3">
-            <MapPin className="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
-            <span className="text-sm text-gray-400">{collegeInfo.address}</span>
-          </div>
-          <div className="flex items-start gap-3 px-16">
-  <Phone className="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
-  <span className="text-sm text-gray-400">{collegeInfo.phone}</span>
-          </div>
-          <div className="flex items-start gap-3">
-            <Mail className="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
-            <span className="text-sm text-gray-400">{collegeInfo.email}</span>
-          </div>
-        </div>
-      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 pt-8 border-t border-forest-800">
+ <div className="flex items-start gap-3">
+  <MapPin className="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
+  <a
+    href={MAP_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-sm text-gray-400 hover:text-gold-400 transition-colors"
+  >
+    {collegeInfo.address}
+  </a>
+  </div>
+
+  <div className="flex items-start gap-3 md:justify-center">
+    <Phone className="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
+    <span className="text-sm text-gray-400">{collegeInfo.phone}</span>
+  </div>
+
+  <div className="flex items-start gap-3 md:justify-end">
+    <Mail className="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
+    <span className="text-sm text-gray-400">{collegeInfo.email}</span>
+  </div>
+</div>
+</div>
 
       {/* Bottom bar */}
       <div className="border-t border-forest-800">

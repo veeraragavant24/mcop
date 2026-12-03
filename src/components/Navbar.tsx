@@ -31,7 +31,7 @@ const mainNavLinks = [
   
   { label: 'Departments', path: '/departments' },
   { label: 'Facilities', path: '/facilities' },
-  { label: 'Student Life', path: '/gallery' },
+  { label: 'Gallery', path: '/gallery' },
   { label: 'Contact Us', path: '/contact' },
 ];
 

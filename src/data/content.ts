@@ -405,6 +405,6 @@ export const collegeInfo = {
   group: 'Madha Educational Group',
   email: 'madhaphysio1998@gmail.com',
   phone: '+91 9677073534',
-  address: 'Madha Educational Group Campus, Chennai, Tamil Nadu, India',
+  address: 'Madha College of Physiotherapy Campus, Chennai, Tamil Nadu, India',
   established: 'Affiliated institution under the Madha Educational Group',
 };
